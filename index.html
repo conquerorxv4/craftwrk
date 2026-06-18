@@ -1,6 +1,63 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+  <!-- ═══════ SECURITY HEADERS ═══════════════════════════════════════
+       These meta-equiv headers mirror what HTTP response headers do.
+       ══════════════════════════════════════════════════════════════ -->
+
+  <!-- Content-Security-Policy
+       - default-src 'none'    → deny everything unless explicitly allowed
+       - script-src 'self' 'unsafe-inline'  → local scripts + inline JS (animations)
+       - style-src 'self' 'unsafe-inline'   → local styles + inline CSS
+       - font-src googleapis gstatic        → Google Fonts
+       - img-src 'self' data: blob:         → local images, SVG data URIs
+       - frame-src claudeusercontent         → demo iframes
+       - connect-src 'none'                 → no fetch/XHR to external
+       - frame-ancestors 'none'             → prevents clickjacking
+       - base-uri 'self'                    → stops base-tag injection
+       - form-action 'none'                 → no forms on this site
+  -->
+  <meta http-equiv="Content-Security-Policy" content="
+    default-src 'none';
+    script-src  'self' 'unsafe-inline';
+    style-src   'self' 'unsafe-inline' https://fonts.googleapis.com;
+    font-src    https://fonts.gstatic.com;
+    img-src     'self' data: blob:;
+    frame-src   https://www.claudeusercontent.com;
+    connect-src 'none';
+    frame-ancestors 'none';
+    base-uri    'self';
+    form-action 'none';
+  ">
+
+  <!-- Prevent MIME-type sniffing attacks -->
+  <meta http-equiv="X-Content-Type-Options" content="nosniff">
+
+  <!-- Block rendering inside any frame (belt-and-suspenders with CSP frame-ancestors) -->
+  <meta http-equiv="X-Frame-Options" content="DENY">
+
+  <!-- Only send referrer on same-origin navigations -->
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+
+  <!-- Restrict browser feature access -->
+  <meta http-equiv="Permissions-Policy" content="
+    camera=(),
+    microphone=(),
+    geolocation=(),
+    payment=(),
+    usb=(),
+    bluetooth=(),
+    serial=(),
+    interest-cohort=()
+  ">
+
+  <!-- Force HTTPS for 1 year, include sub-domains -->
+  <meta http-equiv="Strict-Transport-Security" content="max-age=31536000; includeSubDomains; preload">
+
+  <!-- Disable browser DNS prefetch for external domains -->
+  <meta http-equiv="x-dns-prefetch-control" content="off">
+
+
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#07070a">
@@ -1022,9 +1079,9 @@ h1,h2,h3,h4{font-family:'Unbounded',sans-serif;font-weight:800;letter-spacing:-.
   </div>
 </footer>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="js/three.min.js"></script>
+<script src="js/gsap.min.js"></script>
+<script src="js/ScrollTrigger.min.js"></script>
 <script>
 (function () {
   "use strict";
