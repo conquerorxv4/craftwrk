@@ -11,8 +11,8 @@
        - style-src 'self' 'unsafe-inline'   → local styles + inline CSS
        - font-src googleapis gstatic        → Google Fonts
        - img-src 'self' data: blob:         → local images, SVG data URIs
-       - frame-src claudeusercontent         → demo iframes
        - connect-src 'none'                 → no fetch/XHR to external
+       - frame-src 'none'                   → no embedded frames anywhere (no iframes on this site)
        - frame-ancestors 'none'             → prevents clickjacking
        - base-uri 'self'                    → stops base-tag injection
        - form-action 'none'                 → no forms on this site
@@ -23,8 +23,8 @@
     style-src   'self' 'unsafe-inline' https://fonts.googleapis.com;
     font-src    https://fonts.gstatic.com;
     img-src     'self' data: blob:;
-    frame-src   https://www.claudeusercontent.com;
     connect-src 'none';
+    frame-src   'none';
     frame-ancestors 'none';
     base-uri    'self';
     form-action 'none';
@@ -141,7 +141,7 @@ h1,h2,h3,h4{font-family:'Unbounded',sans-serif;font-weight:800;letter-spacing:-.
 
 #contour-bg{
   position:fixed;inset:0;width:100%;height:100%;
-  z-index:1;pointer-events:none;opacity:.72;
+  z-index:1;pointer-events:none;opacity:.95;
 }
 
 .grain{
@@ -443,96 +443,28 @@ h1,h2,h3,h4{font-family:'Unbounded',sans-serif;font-weight:800;letter-spacing:-.
 .process-item p{color:var(--cream-dim);max-width:420px;}
 .process-tag{font-family:'Space Mono',monospace;font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;color:var(--cream-dim);text-align:right;}
 
-/* ============ WORK ============ */
-/* ============ DEMO GRID ============ */
-.demo-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:32px;margin-top:60px;}
-.demo-card{
-  display:block;text-decoration:none;color:inherit;
-  position:relative;border:1px solid var(--line);border-radius:22px;overflow:hidden;background:var(--panel);
-  transform:perspective(1000px) rotateX(0) rotateY(0);transition:transform .38s var(--ease),border-color .35s,box-shadow .35s;
-  will-change:transform;
+/* ============ WORK (Instagram redirect card) ============ */
+.work-cta-card{
+  position:relative;max-width:760px;margin:0 auto;text-align:center;
+  padding:72px 48px;border-radius:28px;
+  border:1px solid var(--line);background:var(--panel);
+  overflow:hidden;
 }
-.demo-card::after{
-  content:'';position:absolute;inset:0;z-index:2;opacity:0;transition:opacity .4s;pointer-events:none;
-  background:radial-gradient(400px circle at var(--mx,50%) var(--my,50%),rgba(255,56,88,.16),transparent 60%);
+.work-cta-card::before{
+  content:'';position:absolute;inset:0;z-index:0;pointer-events:none;
+  background:radial-gradient(520px circle at 50% 0%,rgba(227,24,55,.14),transparent 65%);
 }
-.demo-card:hover::after{opacity:1;}
-.demo-card:hover{border-color:rgba(255,56,88,.45);box-shadow:0 20px 60px -20px rgba(227,24,55,.3);}
-.demo-preview{
-  height:280px;position:relative;overflow:hidden;
-  border-bottom:1px solid var(--line);background:#08080f;
+.work-cta-card > *{position:relative;z-index:1;}
+.work-cta-card .eyebrow{justify-content:center;}
+.work-cta-card h2{font-size:clamp(2rem,4.4vw,3rem);margin-top:18px;line-height:1.18;}
+.work-cta-card p{margin-top:20px;color:var(--cream-dim);max-width:480px;margin-left:auto;margin-right:auto;}
+.work-cta-card .ig-cta{margin-top:34px;display:flex;justify-content:center;}
+.work-cta-card .btn-primary{display:inline-flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:center;}
+.ig-at{
+  font-family:'Space Mono',monospace;font-size:.78rem;letter-spacing:.04em;
+  opacity:.85;
 }
-/* browser chrome shell */
-.demo-browser{
-  position:absolute;inset:14px 14px 0;
-  border-radius:10px 10px 0 0;overflow:hidden;
-  box-shadow:0 12px 40px rgba(0,0,0,.7);
-  border:1px solid rgba(255,255,255,.07);border-bottom:none;
-  display:flex;flex-direction:column;
-}
-.demo-bar{
-  display:flex;gap:6px;align-items:center;
-  padding:9px 13px;
-  background:#161620;border-bottom:1px solid rgba(255,255,255,.06);
-  flex-shrink:0;
-}
-.demo-bar i{display:block;width:9px;height:9px;border-radius:50%;}
-.demo-bar i:nth-child(1){background:#ff5f57;}
-.demo-bar i:nth-child(2){background:#febc2e;}
-.demo-bar i:nth-child(3){background:#28c840;}
-/* url bar pill */
-.demo-bar-url{
-  margin-left:10px;flex:1;height:18px;background:rgba(255,255,255,.06);
-  border-radius:4px;border:1px solid rgba(255,255,255,.05);
-  font-family:'Space Mono',monospace;font-size:.52rem;color:rgba(255,255,255,.3);
-  display:flex;align-items:center;padding:0 8px;letter-spacing:.04em;overflow:hidden;
-}
-/* iframe wrapper */
-.demo-body{flex:1;position:relative;overflow:hidden;background:#0a0a12;}
-.demo-iframe{
-  position:absolute;
-  top:0;left:0;
-  width:1440px;
-  height:1100px;
-  border:none;
-  transform:scale(0.228);
-  transform-origin:top left;
-  pointer-events:none;
-  background:#0a0a12;
-}
-/* Shimmer while loading */
-.demo-body::before{
-  content:'';position:absolute;inset:0;z-index:2;
-  background:linear-gradient(110deg,rgba(255,255,255,0) 40%,rgba(255,255,255,.03) 50%,rgba(255,255,255,0) 60%);
-  background-size:200% 100%;animation:shimmer 2.2s infinite;pointer-events:none;
-}
-@keyframes shimmer{0%{background-position:200% 0}100%{background-position:-200% 0}}
-.demo-iframe.loaded + .demo-body::before,.demo-body.loaded::before{display:none;}
-.demo-brand-pill{
-  position:absolute;top:14px;left:14px;z-index:10;
-  font-family:'Unbounded',sans-serif;font-weight:700;font-size:.65rem;letter-spacing:.12em;text-transform:uppercase;
-  background:rgba(10,10,18,.85);border:1px solid rgba(255,56,88,.35);
-  color:var(--cream);padding:5px 12px;border-radius:20px;backdrop-filter:blur(6px);
-}
-.demo-info{padding:26px;}
-.demo-meta{display:flex;align-items:center;gap:10px;flex-wrap:wrap;}
-.work-tag{font-family:'Space Mono',monospace;font-size:.62rem;letter-spacing:.18em;text-transform:uppercase;color:var(--red-bright);}
-.demo-badge{
-  font-family:'Space Mono',monospace;font-size:.58rem;letter-spacing:.2em;text-transform:uppercase;
-  padding:3px 9px;border-radius:20px;background:rgba(227,24,55,.12);border:1px solid rgba(227,24,55,.3);color:var(--red-bright);
-}
-.demo-info h3{margin-top:12px;font-size:1.18rem;line-height:1.35;}
-.demo-info p{margin-top:10px;font-size:.9rem;color:var(--cream-dim);line-height:1.65;}
-.demo-info .view{
-  margin-top:20px;display:inline-flex;align-items:center;gap:8px;font-family:'Space Mono',monospace;
-  font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;color:var(--cream-dim);
-  transition:color .3s,gap .3s;
-}
-.demo-card:hover .view{color:var(--red-bright);gap:14px;}
-.demo-disclaimer{
-  margin-top:50px;text-align:center;font-size:.78rem;color:rgba(255,255,255,.28);
-  font-family:'Space Mono',monospace;letter-spacing:.04em;max-width:700px;margin-left:auto;margin-right:auto;
-}
+
 
 /* ============ INSTAGRAM ============ */
 .ig-section{position:relative;}
@@ -624,6 +556,16 @@ h1,h2,h3,h4{font-family:'Unbounded',sans-serif;font-weight:800;letter-spacing:-.
   .floating-tag{display:none;}
   .scroll-cue{left:24px;bottom:24px;}
   .cta-section h2{font-size:clamp(2.4rem,12vw,4rem);}
+
+  /* Declutter the fixed nav on phones: smaller mark + tighter wordmark */
+  .logo{gap:8px;}
+  .logo-mark{width:34px;height:41px;}
+  .logo-text{font-size:.86rem;}
+  .logo-name{font-size:.92rem;letter-spacing:.07em;transform:scaleY(1.34);margin-bottom:.40em;}
+  .logo-creative{font-size:.52rem;letter-spacing:.24em;}
+
+  /* Calmer topographic background so it doesn't fight the UI on small screens */
+  #contour-bg{opacity:.55;}
 }
 
 @media (prefers-reduced-motion:reduce){
@@ -911,84 +853,16 @@ h1,h2,h3,h4{font-family:'Unbounded',sans-serif;font-weight:800;letter-spacing:-.
 
   <section class="section" id="work">
     <div class="container">
-      <div class="section-head" data-reveal>
+      <div class="work-cta-card" data-reveal>
         <span class="eyebrow">Our work</span>
-        <h2>Demo websites we <span class="accent">built from scratch.</span></h2>
-        <p>These are demo websites created by Craftwrk to showcase our design and development capabilities. We do not own or represent these companies — the websites are entirely our creation.</p>
+        <h2>See the sites we've <span class="accent">built — on Instagram.</span></h2>
+        <p>We showcase our latest demo builds, behind-the-scenes process, and finished client work over on Instagram instead of hosting them here. Follow along to see real previews as we ship them.</p>
+        <div class="ig-cta">
+          <a href="https://www.instagram.com/craftwrk.creative" target="_blank" rel="noopener" class="btn btn-primary" data-magnetic>
+            View our work on Instagram <span class="ig-at">@craftwrk.creative</span> <span class="arrow">→</span>
+          </a>
+        </div>
       </div>
-      <div class="demo-grid" data-reveal-group>
-
-        <a class="demo-card" href="https://claude.ai/public/artifacts/9555fd66-7569-40c3-ad93-0fc2fe45234b" target="_blank" rel="noopener" data-tilt data-reveal-item>
-          <div class="demo-preview">
-            <div class="demo-brand-pill">Rolex</div>
-            <div class="demo-browser">
-              <div class="demo-bar">
-                <i></i><i></i><i></i>
-                <span class="demo-bar-url">craftwrk.co/demo/rolex</span>
-              </div>
-              <div class="demo-body">
-                <iframe class="demo-iframe" src="https://www.claudeusercontent.com/artifact/9555fd66-7569-40c3-ad93-0fc2fe45234b"
-                  loading="lazy" scrolling="no" title="Rolex demo site preview"
-                  sandbox="allow-scripts allow-same-origin" onload="this.classList.add('loaded')"></iframe>
-              </div>
-            </div>
-          </div>
-          <div class="demo-info">
-            <div class="demo-meta"><span class="work-tag">Luxury &amp; Watch Brand</span><span class="demo-badge">Demo</span></div>
-            <h3>Rolex — Luxury Timepieces</h3>
-            <p>A premium, immersive product showcase for a global luxury watch brand — deep dark tones, editorial hero animations, and bespoke collection navigation.</p>
-            <span class="view">View demo site →</span>
-          </div>
-        </a>
-
-        <a class="demo-card" href="https://claude.ai/public/artifacts/de5ead4c-a2aa-4e7e-adbc-67855de61c6b" target="_blank" rel="noopener" data-tilt data-reveal-item>
-          <div class="demo-preview">
-            <div class="demo-brand-pill">Lindt</div>
-            <div class="demo-browser">
-              <div class="demo-bar">
-                <i></i><i></i><i></i>
-                <span class="demo-bar-url">craftwrk.co/demo/lindt</span>
-              </div>
-              <div class="demo-body">
-                <iframe class="demo-iframe" src="https://www.claudeusercontent.com/artifact/de5ead4c-a2aa-4e7e-adbc-67855de61c6b"
-                  loading="lazy" scrolling="no" title="Lindt demo site preview"
-                  sandbox="allow-scripts allow-same-origin" onload="this.classList.add('loaded')"></iframe>
-              </div>
-            </div>
-          </div>
-          <div class="demo-info">
-            <div class="demo-meta"><span class="work-tag">FMCG &amp; Confectionery</span><span class="demo-badge">Demo</span></div>
-            <h3>Lindt — Interactive Brand Experience</h3>
-            <p>An indulgent interactive brand experience for a world-class chocolate house — rich textures, smooth scroll transitions, and story-led product discovery.</p>
-            <span class="view">View demo site →</span>
-          </div>
-        </a>
-
-        <a class="demo-card" href="https://claude.ai/public/artifacts/517ee4e9-0b70-4195-9a28-14f0f002cd89" target="_blank" rel="noopener" data-tilt data-reveal-item>
-          <div class="demo-preview">
-            <div class="demo-brand-pill">Red Bull</div>
-            <div class="demo-browser">
-              <div class="demo-bar">
-                <i></i><i></i><i></i>
-                <span class="demo-bar-url">craftwrk.co/demo/redbull</span>
-              </div>
-              <div class="demo-body">
-                <iframe class="demo-iframe" src="https://www.claudeusercontent.com/artifact/517ee4e9-0b70-4195-9a28-14f0f002cd89"
-                  loading="lazy" scrolling="no" title="Red Bull demo site preview"
-                  sandbox="allow-scripts allow-same-origin" onload="this.classList.add('loaded')"></iframe>
-              </div>
-            </div>
-          </div>
-          <div class="demo-info">
-            <div class="demo-meta"><span class="work-tag">Energy &amp; Lifestyle Brand</span><span class="demo-badge">Demo</span></div>
-            <h3>Red Bull — Winter Edition 2025</h3>
-            <p>A high-energy interactive product showcase for a limited-edition seasonal launch — bold 3D visuals, kinetic typography, and adrenaline-fuelled micro-interactions.</p>
-            <span class="view">View demo site →</span>
-          </div>
-        </a>
-
-      </div>
-      <p class="demo-disclaimer" data-reveal>* These websites are demo projects created by Craftwrk. Rolex, Lindt and Red Bull are registered trademarks of their respective owners. Craftwrk has no affiliation with these companies.</p>
     </div>
   </section>
 
@@ -1473,12 +1347,23 @@ h1,h2,h3,h4{font-family:'Unbounded',sans-serif;font-weight:800;letter-spacing:-.
     ctx.lineTo(bx, by);
   }
 
-  var COLS = 82, ROWS = 52, LEVELS = 16;
+  /* Responsive density: phones get a calmer, less cluttered field */
+  var COLS, ROWS, LEVELS, MOBILE_BP = 760;
+  function setDensity() {
+    var mobile = window.innerWidth <= MOBILE_BP;
+    COLS   = mobile ? 38 : 82;
+    ROWS   = mobile ? 30 : 52;
+    LEVELS = mobile ? 9  : 16;
+  }
+  setDensity();
+  window.addEventListener('resize', setDensity);
+
   var t = 0;
 
   function draw() {
     var W = canvas.width, H = canvas.height;
     var cw = W / COLS, ch = H / ROWS;
+    var mobile = W <= MOBILE_BP;
     ctx.clearRect(0, 0, W, H);
 
     /* Build height-field grid */
@@ -1495,20 +1380,20 @@ h1,h2,h3,h4{font-family:'Unbounded',sans-serif;font-weight:800;letter-spacing:-.
       var p   = lvl / (LEVELS - 1);
 
       /* Red colour ramp: near-black maroon → vivid crimson */
-      var hue = 348 + p * 12;           /* 348 → 360 */
-      var sat = 55  + p * 35;           /* 55  →  90 % */
-      var lit = 7   + p * 44;           /* 7   →  51 % */
-      var alp = 0.022 + p * 0.20;
+      var hue = 345 + p * 15;           /* 345 → 360 */
+      var sat = 65  + p * 30;           /* 65  →  95 % */
+      var lit = 12  + p * 52;           /* 12  →  64 % */
+      var alp = 0.06 + p * 0.36;        /* much more opaque */
 
-      if (p > 0.68) {
-        ctx.shadowColor = 'hsla(' + hue + ',' + sat + '%,' + lit + '%,.9)';
-        ctx.shadowBlur  = 7;
+      if (p > 0.48) {
+        ctx.shadowColor = 'hsla(' + hue + ',' + sat + '%,' + lit + '%,1)';
+        ctx.shadowBlur  = 12;
       } else {
         ctx.shadowBlur = 0;
       }
 
-      ctx.strokeStyle = 'hsla(' + hue + ',' + sat + '%,' + lit + '%,' + alp + ')';
-      ctx.lineWidth   = 0.32 + p * 0.80;
+      ctx.strokeStyle = 'hsla(' + hue + ',' + sat + '%,' + lit + '%,' + (mobile ? alp * 0.65 : alp) + ')';
+      ctx.lineWidth   = (mobile ? 0.40 + p * 1.00 : 0.60 + p * 1.60);
       ctx.beginPath();
 
       for (var jj = 0; jj < ROWS; jj++) {
