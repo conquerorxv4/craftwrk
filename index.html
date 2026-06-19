@@ -1051,8 +1051,7 @@ h1,h2,h3,h4{font-family:'Unbounded',sans-serif;font-weight:800;letter-spacing:-.
     hoverables.forEach(function (el) {
       el.addEventListener('mouseenter', function () {
         ring.classList.add('is-hover');
-        if (el.classList.contains('demo-card')) label.textContent = 'View';
-        else if (el.matches('a[href*="instagram"]')) label.textContent = 'Follow';
+        if (el.matches('a[href*="instagram"]')) label.textContent = 'Follow';
         else label.textContent = '';
       });
       el.addEventListener('mouseleave', function () {
