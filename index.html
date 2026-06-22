@@ -11,7 +11,7 @@
        - style-src 'self' 'unsafe-inline'   → local styles + inline CSS
        - font-src googleapis gstatic        → Google Fonts
        - img-src 'self' data: blob:         → local images, SVG data URIs
-       - connect-src 'none'                 → no fetch/XHR to external
+       - connect-src 'self' vercel-insights → Vercel Speed Insights analytics
        - frame-src 'none'                   → no embedded frames anywhere (no iframes on this site)
        - frame-ancestors 'none'             → prevents clickjacking
        - base-uri 'self'                    → stops base-tag injection
@@ -23,7 +23,7 @@
     style-src   'self' 'unsafe-inline' https://fonts.googleapis.com;
     font-src    https://fonts.gstatic.com;
     img-src     'self' data: blob:;
-    connect-src 'none';
+    connect-src 'self' https://vercel-insights.com https://*.vercel-insights.com;
     frame-src   'none';
     frame-ancestors 'none';
     base-uri    'self';
@@ -557,7 +557,7 @@ h1,h2,h3,h4{font-family:'Unbounded',sans-serif;font-weight:800;letter-spacing:-.
   .scroll-cue{left:24px;bottom:24px;}
   .cta-section h2{font-size:clamp(2.4rem,12vw,4rem);}
 
-  /* ── NAV LOGO on phones ─────────────────────────────────────────────────
+  /* ─��� NAV LOGO on phones ─────────────────────────────────────────────────
      Remove the scaleY stretch entirely: the letterforms are too small on
      mobile for distortion to look intentional — it just reads as "squeezed".
      The mark icon already distinguishes the brand visually at this size.   */
@@ -1470,5 +1470,12 @@ h1,h2,h3,h4{font-family:'Unbounded',sans-serif;font-weight:800;letter-spacing:-.
   draw();
 })();
 </script>
+
+<!-- Vercel Speed Insights -->
+<script>
+  window.si = window.si || function () { (window.siq = window.siq || []).push(arguments); };
+</script>
+<script defer src="/_vercel/speed-insights/script.js"></script>
+
 </body>
 </html>
