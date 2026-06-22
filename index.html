@@ -557,15 +557,26 @@ h1,h2,h3,h4{font-family:'Unbounded',sans-serif;font-weight:800;letter-spacing:-.
   .scroll-cue{left:24px;bottom:24px;}
   .cta-section h2{font-size:clamp(2.4rem,12vw,4rem);}
 
-  /* Declutter the fixed nav on phones: smaller mark + tighter wordmark */
+  /* ── NAV LOGO on phones ─────────────────────────────────────────────────
+     Remove the scaleY stretch entirely: the letterforms are too small on
+     mobile for distortion to look intentional — it just reads as "squeezed".
+     The mark icon already distinguishes the brand visually at this size.   */
   .logo{gap:8px;}
-  .logo-mark{width:34px;height:41px;}
-  .logo-text{font-size:.86rem;}
-  .logo-name{font-size:.92rem;letter-spacing:.07em;transform:scaleY(1.34);margin-bottom:.40em;}
-  .logo-creative{font-size:.52rem;letter-spacing:.24em;}
+  .logo-mark{width:32px;height:38px;}
+  .logo-text{font-size:.82rem;line-height:1.1;}
+  .logo-name{
+    font-size:.88rem;
+    letter-spacing:.09em;
+    transform:none;          /* no scaleY stretch on mobile */
+    margin-bottom:0;         /* no compensation needed when no transform */
+    line-height:1.2;
+  }
+  .logo-creative{font-size:.50rem;letter-spacing:.22em;margin-top:1px;}
 
-  /* Calmer topographic background so it doesn't fight the UI on small screens */
-  #contour-bg{opacity:.55;}
+  /* ── CONTOUR background on phones ──────────────────────────────────────
+     Drop to near-invisible at very low opacity so it doesn't compete with
+     page content on small screens. The JS already cuts grid density hard.  */
+  #contour-bg{opacity:.32;}
 }
 
 @media (prefers-reduced-motion:reduce){
@@ -1350,9 +1361,9 @@ h1,h2,h3,h4{font-family:'Unbounded',sans-serif;font-weight:800;letter-spacing:-.
   var COLS, ROWS, LEVELS, MOBILE_BP = 760;
   function setDensity() {
     var mobile = window.innerWidth <= MOBILE_BP;
-    COLS   = mobile ? 38 : 70;
-    ROWS   = mobile ? 30 : 44;
-    LEVELS = mobile ? 9  : 16;
+    COLS   = mobile ? 24 : 70;
+    ROWS   = mobile ? 15 : 44;
+    LEVELS = mobile ? 6  : 16;
   }
   setDensity();
   window.addEventListener('resize', setDensity);
@@ -1399,15 +1410,15 @@ h1,h2,h3,h4{font-family:'Unbounded',sans-serif;font-weight:800;letter-spacing:-.
       var lit = 12  + p * 52;           /* 12  →  64 % */
       var alp = 0.06 + p * 0.36;        /* much more opaque */
 
-      if (p > 0.48) {
+      if (p > 0.48 && !mobile) {
         ctx.shadowColor = 'hsla(' + hue + ',' + sat + '%,' + lit + '%,1)';
         ctx.shadowBlur  = 12;
       } else {
         ctx.shadowBlur = 0;
       }
 
-      ctx.strokeStyle = 'hsla(' + hue + ',' + sat + '%,' + lit + '%,' + (mobile ? alp * 0.65 : alp) + ')';
-      ctx.lineWidth   = (mobile ? 0.40 + p * 1.00 : 0.60 + p * 1.60);
+      ctx.strokeStyle = 'hsla(' + hue + ',' + sat + '%,' + lit + '%,' + (mobile ? alp * 0.40 : alp) + ')';
+      ctx.lineWidth   = (mobile ? 0.25 + p * 0.45 : 0.60 + p * 1.60);
       ctx.beginPath();
 
       for (var jj = 0; jj < ROWS; jj++) {
